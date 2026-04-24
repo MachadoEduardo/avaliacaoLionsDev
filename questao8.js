@@ -1,16 +1,21 @@
-let stringPrincipal = "string de teste"
+let stringPrincipal = "string teste"
 
 function identificarLetrasRepetidas(string){
-    let contagem = 0;
+    let vetorString = string.split('', string.length), contagem = 0, letrasRepetidas = [];
 
-    for(i = 0; i < string.length; i++){
-       for(j = i; j < string.length; j++){
-            if(string[i] == string[j])
-                contagem++;
-       }
-       console.log(`Letra: ${string[i]} - Quantidade ${contagem}`);
+    for(i = 0; i < vetorString.length; i++){
+        if(!letrasRepetidas.includes(vetorString[i])){
+            for(j = i; j < 12; j++){
+                if(vetorString[i] == vetorString[j]){
+                    letrasRepetidas.push(vetorString[i]);
+                    contagem++;
+                }
+           }
+           console.log(`Letra: ${vetorString[i]} - Quantidade ${contagem}`);
+        }
        contagem = 0;
     }
 }
 
 identificarLetrasRepetidas(stringPrincipal);
+
